@@ -132,7 +132,13 @@ class Figure():
             yaxis["scaleratio"] = self.y_scaleratio
 
 
-        layout =  { "xaxis": xaxis,"yaxis": yaxis}
+        layout =  {
+            "autosize": True, 
+            "height": 600,
+            "xaxis": xaxis,
+            "yaxis": yaxis
+            }
+
         return layout
 
 
@@ -312,6 +318,7 @@ class Bode_Figure(Figure):
             fig.update_xaxes(range=self.x_range, row=1, col=1)
             fig.update_xaxes(range=self.x_range, row=2, col=1)
 
+        fig.update_layout(height=700)
         fig.update_yaxes(title_text=self.get_y1_title(), row=1, col=1)
         fig.update_xaxes(title_text=self.get_x_title(), type=x_type, row=1, col=1)
         fig.update_yaxes(title_text=self.get_y2_title(), row=2, col=1)
@@ -438,7 +445,7 @@ class Rlocus_Figure(Figure):
         poles = []
         for k_temp in k :
             tf_cl = ctl.feedback(k_temp*tf,1)
-            poles.append(tf_cl.pole())
+            poles.append(tf_cl.poles())
 
         #prepare_data
         poles = np.array(poles)
