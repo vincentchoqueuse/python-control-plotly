@@ -196,18 +196,18 @@ class PZmap_Figure(Figure):
         line = dict(color=self.get_next_color())
         data  = []
 
-        poles = tf.pole()
+        poles = tf.poles()
         data_poles =  {
                     "x": np.real(poles),
                     "y": np.imag(poles),
                     "name": label,
                     "line": line,
-                    "hovertemplate": "<b>Pole<b><br><b>real</b>: %{x:.3f}<br><b>imag</b>: %{y:.3f}<br>",
+                    "hovertemplate": "<b>Poles<b><br><b>real</b>: %{x:.3f}<br><b>imag</b>: %{y:.3f}<br>",
                     "mode": "markers",
                     "marker": {"symbol": "x", "size": 8},
                 }
 
-        zeros = tf.zero()
+        zeros = tf.zeros()
         data_zeros =  {
             "x": np.real(zeros),
             "y": np.imag(zeros),
@@ -438,7 +438,7 @@ class Rlocus_Figure(Figure):
         poles = []
         for k_temp in k :
             tf_cl = ctl.feedback(k_temp*tf,1)
-            poles.append(tf_cl.pole())
+            poles.append(tf_cl.poles())
 
         #prepare_data
         poles = np.array(poles)
