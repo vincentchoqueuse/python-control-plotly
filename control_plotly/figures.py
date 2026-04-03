@@ -196,7 +196,7 @@ class PZmap_Figure(Figure):
         line = dict(color=self.get_next_color())
         data  = []
 
-        poles = tf.pole()
+        poles = tf.poles()
         data_poles =  {
                     "x": np.real(poles),
                     "y": np.imag(poles),
@@ -438,7 +438,7 @@ class Rlocus_Figure(Figure):
         poles = []
         for k_temp in k :
             tf_cl = ctl.feedback(k_temp*tf,1)
-            poles.append(tf_cl.pole())
+            poles.append(tf_cl.poles())
 
         #prepare_data
         poles = np.array(poles)
