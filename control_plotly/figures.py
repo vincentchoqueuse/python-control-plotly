@@ -202,12 +202,12 @@ class PZmap_Figure(Figure):
                     "y": np.imag(poles),
                     "name": label,
                     "line": line,
-                    "hovertemplate": "<b>Pole<b><br><b>real</b>: %{x:.3f}<br><b>imag</b>: %{y:.3f}<br>",
+                    "hovertemplate": "<b>Poles<b><br><b>real</b>: %{x:.3f}<br><b>imag</b>: %{y:.3f}<br>",
                     "mode": "markers",
                     "marker": {"symbol": "x", "size": 8},
                 }
 
-        zeros = tf.zero()
+        zeros = tf.zeros()
         data_zeros =  {
             "x": np.real(zeros),
             "y": np.imag(zeros),
