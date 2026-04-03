@@ -1,2 +1,2 @@
-control
+control>=0.10.2
 plotly==4.5.4
